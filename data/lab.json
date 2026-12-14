@@ -1,0 +1,28 @@
+{
+ "sectors":[["Administrativo",10,10],["Financeiro",20,10],["Comercial",30,15]],
+ "cases":[
+ ["srv","Servidor sem resposta","Terminal","O Financeiro inteiro está sem acesso ao portal interno. O fechamento está parado.","FIN-01 • Portal indisponível desde 08h10. O painel do servidor indica energia e conexão física presentes.","Compare IP e nome, identifique a falha e recupere o acesso ao portal.",1,1,["Confira o gateway e consulte o nome do portal separadamente.","Compare a rota com o estado do adaptador no painel. Silêncio ICMP isolado não prova desligamento."]],
+ ["dns","Portal não abre pelo nome","Terminal","Uma estação do Administrativo só abre o portal pelo endereço numérico. Há alternativa.","ADM-02 • Outros computadores acessam normalmente.","Compare a resolução com a conectividade e restabeleça a consulta pelo nome.",0,0,["Teste o endereço numérico e a consulta DNS.","Compare o resolvedor exibido em ipconfig ao inventário."]],
+ ["route","Estação sem acesso externo à VLAN","Terminal","Um vendedor está impedido de emitir pedidos, sem alternativa.","COM-01 • Impressão local funciona. O portal está fora da sub-rede.","Localize a interrupção e restaure a rota até o servidor.",0,1,["Confira o primeiro salto e o endereço configurado.","O roteador de cada segmento usa o final .1."]],
+ ["ip","Conexão instável após troca de PC","IP, DNS e DHCP","Uma estação do Financeiro alterna entre conexão e falha. Há estação reserva.","FIN-02 • Aviso de conflito após substituição. A reserva DHCP foi mantida.","Elimine o conflito e teste gateway, portal e DNS.",0,0,["Compare o IP atual com as reservas.","Use a reserva do próprio equipamento ou solicite uma concessão automática."]],
+ ["sw","Estação no segmento errado","Switch e VLAN","Um computador do Comercial não recebe o perfil do setor. Trabalho interrompido.","COM-03 • Mudança de mesa concluída. Enlace físico presente.","Restaure a porta de acesso sem comprometer o isolamento entre setores.",0,1,["Localize a estação pelo inventário.","Enlace ativo não garante a VLAN correta. Compare a porta com as vizinhas."]],
+ ["wire","Falhas no cabeamento","Cabeamento","Três pontos do Administrativo estão fora de uso. Há mesas alternativas.","ADM-04 a ADM-06 • Após reorganização do rack, três enlaces caíram.","Teste os três cabos, classifique cada falha, substitua e reteste.",1,0,["Procure contatos ausentes, unidos ou fora de ordem.","Um par trocado aparece em ordem inversa. Contatos unidos indicam curto."]],
+ ["watch","Lentidão no horário de pico","Monitoramento","Todo o Comercial relata lentidão intermitente. O serviço continua disponível.","Uplink P36 • Amostras de cinco minutos, coletadas em um dia fictício.","Compare intervalos com a referência e recomende uma verificação.",1,0,["Compare simultaneamente perda, latência e utilização.","Verifique a ocupação do enlace e tarefas agendadas antes de atribuir causa."]],
+ ["trace","Demora na primeira consulta","Análise de tráfego","Um usuário do Administrativo relata espera no primeiro acesso. Há alternativa.","ADM-01 • Amostra sintética de uma abertura do portal.","Filtre a amostra, identifique onde ocorre a espera e interprete o transporte.",0,0,["Compare os horários da consulta e da resposta com o início do TCP.","Observe a consulta repetida antes do SYN. ICMP não mede o tempo do DNS."]],
+ ["fw","Portal bloqueado após mudança","Firewall","Todo o Comercial está sem acesso ao portal e sem alternativa.","Roteador • A revisão da política coincidiu com a interrupção. DNS funciona.","Libere apenas os serviços previstos e teste as restrições entre setores.",1,1,["Siga a ordem das regras para cada fluxo.","Uma regra ampla anterior pode impedir que uma exceção específica seja aplicada."]],
+ ["incident","Alerta de acesso incomum","Incidentes","Uma estação do Financeiro gerou um alerta crítico. Atendimento interrompido por precaução.","FIN-03 • A equipe solicitou avaliação defensiva imediata.","Analise a sequência, classifique o alerta e proponha contenção e recuperação.",0,1,["Ordene os eventos e separe indícios de conclusões.","Preserve registros e limite a exposição antes de restaurar o acesso."]],
+ ["qa","Homologação da rede local","Homologação","Todos os setores aguardam a liberação da mudança. A rede anterior está disponível.","Janela de manutenção • Perfil candidato ainda sem aceite.","Aplique um perfil e aprove somente após quatro testes satisfatórios.",1,0,["Execute a bateria e identifique os critérios reprovados.","O portal deve responder sem permitir comunicação direta entre setores."]]
+ ],
+ "packets":[
+ ["0,000","ICMP","10.4.10.11","10.4.10.1","Echo request • alcance do gateway"],
+ ["0,002","ICMP","10.4.10.1","10.4.10.11","Echo reply • 2 ms"],
+ ["0,010","DNS","10.4.10.11","10.4.10.2","UDP 53000 → 53 • A portal.wepurple.test? ID 42"],
+ ["1,010","DNS","10.4.10.11","10.4.10.2","UDP 53000 → 53 • A portal.wepurple.test? ID 42 • repetição"],
+ ["1,030","DNS","10.4.10.2","10.4.10.11","UDP 53 → 53000 • ID 42 • A 10.4.10.2"],
+ ["1,031","TCP","10.4.10.11","10.4.10.2","51000 → 443 • SYN"],
+ ["1,035","TCP","10.4.10.2","10.4.10.11","443 → 51000 • SYN, ACK"],
+ ["1,036","TCP","10.4.10.11","10.4.10.2","51000 → 443 • ACK"],
+ ["1,100","UDP","10.4.10.11","10.4.10.2","51200 → 123 • consulta de horário independente"]
+ ],
+ "logs":[["08:49","Sessão iniciada fora do turno habitual"],["08:41","Quatro autenticações recusadas"],["08:52","Alerta de leitura atípica de documentos"],["08:35","Agente de proteção ativo"],["08:54","Turno da estação confirmado para 13h"]]
+}

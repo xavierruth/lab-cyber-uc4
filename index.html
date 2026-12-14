@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>WePurple Lab</title>
+<link rel="icon" href="./assets/logo.svg">
+<link rel="stylesheet" href="./css/app.css">
+<script type="module" src="./js/app.js"></script>
+</head>
+<body class="signed-out">
+<a class="skip" href="#content">Ir ao conteúdo</a>
+<aside id="sidebar"></aside>
+<div class="workspace">
+<header id="bar"></header>
+<div id="warning" role="alert"></div>
+<main tabindex="-1" id="content">Carregando o laboratório… Se abriu o arquivo diretamente, use HTTP estático conforme o README.</main>
+</div>
+<dialog id="popup" aria-labelledby="popupTitle" aria-describedby="popupText">
+  <div class="split">
+    <span id="popupIcon" class="tile" aria-hidden="true"></span>
+    <button type="button" id="popupX" aria-label="Fechar janela">×</button>
+  </div>
+  <small id="popupContext"></small>
+  <h2 id="popupTitle"></h2>
+  <p id="popupText"></p>
+  <div id="popupProgress"></div>
+  <div class="actions" id="popupActions"></div>
+</dialog>
+</body>
+</html>

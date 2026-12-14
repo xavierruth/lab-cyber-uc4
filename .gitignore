@@ -1,0 +1,9 @@
+.codex/
+docs/ 
+../docente/
+PROMPT.md
+REVIEW.md
+tests
+server.mjs
+AGENTS.md
+SIMULADOR.md
