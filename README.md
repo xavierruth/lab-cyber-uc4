@@ -52,7 +52,7 @@ O tempo de resolução soma os períodos em que o chamado está aberto na aba vi
 
 Ao encerrar, clique em **Baixar relatório PDF** na janela de conclusão. Se escolher **Agora não** ou fechar a janela, o botão continua disponível na missão e em **Parecer técnico**. O PDF inclui nome, chamado, pontuação, tempo de resolução, validação e os campos preenchidos. Para incluir mais detalhes, complete o parecer e baixe novamente.
 
-Para teste local com Node já disponível, execute `node server.mjs` e acesse http://127.0.0.1:8080/. Na hospedagem estática, disponibilize apenas `index.html`, `assets/`, `css/`, `js/` e `data/`. Mantenha a documentação docente, os testes e suas evidências fora da publicação.
+Para teste local com Node já disponível, execute `node server.mjs` e acesse http://127.0.0.1:8080/.
 
 ## Módulos
 
